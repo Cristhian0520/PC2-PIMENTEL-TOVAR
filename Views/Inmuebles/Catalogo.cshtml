@@ -1,0 +1,120 @@
+@model PC2_PIMENTEL_TOVAR.Models.CatalogoViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using System
+
+@{
+    ViewData["Title"] = "Catálogo";
+
+    // cálculo de páginas (paginación)
+    var totalPages = Model.PageSize > 0 
+        ? (int)Math.Ceiling(Model.Total / (double)Model.PageSize) 
+        : 1;
+}
+
+<h2>Catálogo de Inmuebles</h2>
+
+<form method="get" asp-action="Catalogo" class="mb-3">
+    <div class="row g-2">
+        <div class="col-md-2">
+            <input asp-for="Ciudad" class="form-control" placeholder="Ciudad" />
+            <span asp-validation-for="Ciudad" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-2">
+            <select asp-for="Tipo" asp-items="Html.GetEnumSelectList<PC2_PIMENTEL_TOVAR.Models.TipoInmueble>()" class="form-control">
+                <option value="">-- Tipo --</option>
+            </select>
+            <span asp-validation-for="Tipo" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-2">
+            <input asp-for="PrecioMin" type="number" step="0.01" class="form-control" placeholder="Precio mínimo" />
+            <span asp-validation-for="PrecioMin" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-2">
+            <input asp-for="PrecioMax" type="number" step="0.01" class="form-control" placeholder="Precio máximo" />
+            <span asp-validation-for="PrecioMax" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-2">
+            <input asp-for="Dormitorios" type="number" class="form-control" placeholder="Dormitorios ≥" />
+            <span asp-validation-for="Dormitorios" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+        </div>
+    </div>
+</form>
+
+<div>
+    <div asp-validation-summary="All" class="text-danger"></div>
+</div>
+
+@if (!Model.Inmuebles.Any())
+{
+    <div class="alert alert-info">No se encontraron inmuebles con esos filtros.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Ciudad</th>
+                <th>Tipo</th>
+                <th>Dormitorios</th>
+                <th>Precio</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var i in Model.Inmuebles)
+            {
+                <tr>
+                    <td>@i.Titulo</td>
+                    <td>@i.Ciudad</td>
+                    <td>@i.Tipo</td>
+                    <td>@i.Dormitorios</td>
+                    <td>@i.Precio.ToString("C")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@i.Id" class="btn btn-sm btn-outline-primary">Ver detalle</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <nav aria-label="Paginación">
+        <ul class="pagination">
+            <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Catalogo"
+                   asp-route-ciudad="@Model.Ciudad"
+                   asp-route-tipo="@Model.Tipo"
+                   asp-route-precioMin="@Model.PrecioMin"
+                   asp-route-precioMax="@Model.PrecioMax"
+                   asp-route-dormitorios="@Model.Dormitorios"
+                   asp-route-page="@(Model.Page - 1)">
+                    Anterior
+                </a>
+            </li>
+
+            <li class="page-item disabled">
+                <span class="page-link">Página @Model.Page de @totalPages</span>
+            </li>
+
+            <li class="page-item @(Model.Page >= totalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Catalogo"
+                   asp-route-ciudad="@Model.Ciudad"
+                   asp-route-tipo="@Model.Tipo"
+                   asp-route-precioMin="@Model.PrecioMin"
+                   asp-route-precioMax="@Model.PrecioMax"
+                   asp-route-dormitorios="@Model.Dormitorios"
+                   asp-route-page="@(Model.Page + 1)">
+                    Siguiente
+                </a>
+            </li>
+        </ul>
+    </nav>
+}

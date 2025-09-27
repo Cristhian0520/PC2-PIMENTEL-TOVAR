@@ -1,0 +1,32 @@
+@model PC2_PIMENTEL_TOVAR.Models.Inmueble
+@{
+    ViewData["Title"] = "Detalle";
+}
+
+<h2>@Model.Titulo</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <dl class="row">
+            <dt class="col-sm-3">Ciudad</dt><dd class="col-sm-9">@Model.Ciudad</dd>
+            <dt class="col-sm-3">Dirección</dt><dd class="col-sm-9">@Model.Direccion</dd>
+            <dt class="col-sm-3">Tipo</dt><dd class="col-sm-9">@Model.Tipo</dd>
+            <dt class="col-sm-3">Dormitorios</dt><dd class="col-sm-9">@Model.Dormitorios</dd>
+            <dt class="col-sm-3">Baños</dt><dd class="col-sm-9">@Model.Banos</dd>
+            <dt class="col-sm-3">Metros</dt><dd class="col-sm-9">@Model.MetrosCuadrados m²</dd>
+            <dt class="col-sm-3">Precio</dt><dd class="col-sm-9">@Model.Precio.ToString("C")</dd>
+        </dl>
+
+        <p>
+            <a asp-controller="Visitas" asp-action="Create" asp-route-inmuebleId="@Model.Id" class="btn btn-primary">Agendar visita</a>
+        </p>
+    </div>
+
+    <div class="col-md-4">
+        @if (!string.IsNullOrEmpty(Model.Imagen))
+        {
+            <img src="@Model.Imagen" class="img-fluid" alt="Imagen"/>
+        }
+    </div>
+</div>
+
