@@ -1,0 +1,60 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using PC2_PIMENTEL_TOVAR.Data;
+using PC2_PIMENTEL_TOVAR.Models;
+using System.Linq;
+
+public class CatalogoController : Controller
+{
+    private readonly ApplicationDbContext _context;
+
+    public CatalogoController(ApplicationDbContext context)
+    {
+        _context = context;
+    }
+
+    public IActionResult Index(string ciudad, TipoInmueble? tipo, decimal? precioMin, decimal? precioMax, int? dormitorios, int page = 1)
+    {
+        var query = _context.Inmuebles.Where(i => i.Activo);
+
+        // Filtros
+        if (!string.IsNullOrEmpty(ciudad))
+            query = query.Where(i => i.Ciudad.Contains(ciudad));
+
+        if (tipo.HasValue)
+            query = query.Where(i => i.Tipo == tipo);
+
+        if (precioMin.HasValue)
+            query = query.Where(i => i.Precio >= precioMin);
+
+        if (precioMax.HasValue)
+            query = query.Where(i => i.Precio <= precioMax);
+
+        if (dormitorios.HasValue)
+            query = query.Where(i => i.Dormitorios >= dormitorios);
+
+        // Total para paginación
+        int total = query.Count();
+
+        // Paginación
+        int pageSize = 6;
+
+        var query = _context.Inmuebles.Where(i => i.Activo);
+
+        var total = query.Count();
+        var inmuebles = query
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToList();
+
+        var vm = new CatalogoViewModel
+        {
+            Inmuebles = inmuebles,
+            Page = page,
+            PageSize = pageSize,
+            Total = total
+        };
+
+        return View(vm);
+    }
+}
