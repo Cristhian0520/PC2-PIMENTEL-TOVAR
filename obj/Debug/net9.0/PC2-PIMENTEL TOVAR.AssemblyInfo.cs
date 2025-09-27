@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PC2-PIMENTEL TOVAR")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+13652aedd5d4dde23052bfe557d70e720ea6b461")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bcee036f49f7dd72f1fea8525ba9629c71c52059")]
 [assembly: System.Reflection.AssemblyProductAttribute("PC2-PIMENTEL TOVAR")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PC2-PIMENTEL TOVAR")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
