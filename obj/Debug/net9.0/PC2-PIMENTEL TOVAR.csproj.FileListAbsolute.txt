@@ -52,6 +52,7 @@ C:\Users\crist\Desktop\PC2-PIMENTEL TOVAR\bin\Debug\net9.0\System.Composition.Co
 C:\Users\crist\Desktop\PC2-PIMENTEL TOVAR\bin\Debug\net9.0\System.Composition.Hosting.dll
 C:\Users\crist\Desktop\PC2-PIMENTEL TOVAR\bin\Debug\net9.0\System.Composition.Runtime.dll
 C:\Users\crist\Desktop\PC2-PIMENTEL TOVAR\bin\Debug\net9.0\System.Composition.TypedParts.dll
+C:\Users\crist\Desktop\PC2-PIMENTEL TOVAR\bin\Debug\net9.0\System.Text.Json.dll
 C:\Users\crist\Desktop\PC2-PIMENTEL TOVAR\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.resources.dll
 C:\Users\crist\Desktop\PC2-PIMENTEL TOVAR\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.resources.dll
 C:\Users\crist\Desktop\PC2-PIMENTEL TOVAR\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.resources.dll
@@ -148,6 +149,7 @@ C:\Users\crist\Desktop\PC2-PIMENTEL TOVAR\obj\Debug\net9.0\PC2-PIMENTEL TOVAR.Mv
 C:\Users\crist\Desktop\PC2-PIMENTEL TOVAR\obj\Debug\net9.0\PC2-PIMENTEL TOVAR.MvcApplicationPartsAssemblyInfo.cache
 C:\Users\crist\Desktop\PC2-PIMENTEL TOVAR\obj\Debug\net9.0\PC2-PIMENTEL TOVAR.RazorAssemblyInfo.cache
 C:\Users\crist\Desktop\PC2-PIMENTEL TOVAR\obj\Debug\net9.0\PC2-PIMENTEL TOVAR.RazorAssemblyInfo.cs
+C:\Users\crist\Desktop\PC2-PIMENTEL TOVAR\obj\Debug\net9.0\PC2-PIMENTEL TOVAR.sourcelink.json
 C:\Users\crist\Desktop\PC2-PIMENTEL TOVAR\obj\Debug\net9.0\rjimswa.dswa.cache.json
 C:\Users\crist\Desktop\PC2-PIMENTEL TOVAR\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
 C:\Users\crist\Desktop\PC2-PIMENTEL TOVAR\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json

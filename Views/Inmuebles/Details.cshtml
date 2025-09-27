@@ -30,3 +30,55 @@
     </div>
 </div>
 
+<h3>Acciones</h3>
+
+<div>
+    @if (User.Identity!.IsAuthenticated)
+    {
+        <h4>Agendar Visita</h4>
+        <form asp-controller="Reservas" asp-action="AgendarVisita" method="post">
+            <input type="hidden" name="inmuebleId" value="@Model.Id" />
+
+            <div class="mb-2">
+                <label>Fecha Inicio</label>
+                <input type="datetime-local" name="fechaInicio" class="form-control" required />
+            </div>
+
+            <div class="mb-2">
+                <label>Fecha Fin</label>
+                <input type="datetime-local" name="fechaFin" class="form-control" required />
+            </div>
+
+            <div class="mb-2">
+                <label>Notas</label>
+                <textarea name="notas" class="form-control"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Agendar Visita</button>
+        </form>
+
+        <hr />
+
+        <h4>Reservar Inmueble</h4>
+        <form asp-controller="Reservas" asp-action="Reservar" method="post">
+            <input type="hidden" name="inmuebleId" value="@Model.Id" />
+            <button type="submit" class="btn btn-success">Reservar ahora</button>
+        </form>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            Debes <a asp-area="" asp-controller="Account" asp-action="Login">iniciar sesión</a> para agendar o reservar.
+        </div>
+    }
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
